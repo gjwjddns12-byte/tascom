@@ -43,7 +43,7 @@ h1{font-size:clamp(26px,6vw,40px);line-height:1.1;margin:0;font-weight:900;lette
 <header class="box">
   <h1>타스컴 수익시뮬레이션</h1>
   <p class="sub0">SimplexTAS 101 · 원내 혈액검사(POCT) 도입 시 위탁 대비 손익</p>
-  <div class="offerbox"><b>사전예약 12월 31일까지</b> · 장비 <b class="n">330만 원</b> <s class="n">440만 원</s> · 당화혈색소 카트리지 <b class="n">2,300원</b> <s class="n">2,673원</s><br><span>2027년 1월 1일 검체검사 위·수탁 개편 시행에 맞춰 원내 검사로 전환하는 경우를 계산합니다.</span></div>
+  <div class="offerbox"><b>사전예약 12월 31일까지</b> · 장비 <b class="n">330만 원</b> <s class="n">440만 원</s> · 2027년 당화혈색소 카트리지 <b class="n">2,200원</b><br><span>2027년 1월 1일 검체검사 위·수탁 개편 시행에 맞춰 원내 검사로 전환하는 경우를 계산합니다.</span></div>
 </header>
 
 <style>
@@ -109,7 +109,7 @@ h1{font-size:clamp(26px,6vw,40px);line-height:1.1;margin:0;font-weight:900;lette
     <div class="k">사전예약으로 사면 3년 동안 더 남는 돈</div>
     <div class="big n" id="d3"></div>
     <div class="s n" id="s2"></div>
-    <div class="stats"><div><span>장비비 회수 단축</span><b class="n" id="st1"></b></div><div><span>장비값 차이</span><b class="n" id="st2"></b></div><div><span>카트리지 차이(3년)</span><b class="n" id="st3"></b></div></div>
+    <div class="stats"><div><span>장비비 회수 단축</span><b class="n" id="st1"></b></div><div><span>장비값 차이</span><b class="n" id="st2"></b></div></div>
   </div></div>
   <div class="res">
     <table class="ct">
@@ -120,7 +120,7 @@ h1{font-size:clamp(26px,6vw,40px);line-height:1.1;margin:0;font-weight:900;lette
     <div class="bars" id="bars2"></div>
     <h3 class="h3">사전예약으로 더 남는 돈 내역</h3>
     <div id="brk"></div>
-    <div class="tip"><b>PM 확인 필요</b> 당화혈색소 카트리지 2,300원이 사전예약 기간 이후에도 계속 적용되는지 PM에게 확인 후 안내하세요. 이 화면은 사전예약 구매 시 2,300원 유지, 정가 구매 시 2,673원을 가정했습니다.</div>
+    <div class="tip"><b>카트리지 가격 기준</b> 원내검사 FAQ(ver.1217)의 2027년 도입 초기 공급가입니다. 사전예약과 정가 구매 모두 같은 카트리지 가격으로 계산했고, 1월 1일 적용 확정 여부는 PM에게 확인 후 안내하세요.</div>
   </div>
 </section>
 
@@ -138,7 +138,7 @@ h1{font-size:clamp(26px,6vw,40px);line-height:1.1;margin:0;font-weight:900;lette
 .bar{margin:8px 0}.bar .l{display:flex;justify-content:space-between;font-size:14px}
 .bar .tr{height:22px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:3px}
 .bar .fl{height:100%;background:var(--mut);border-radius:6px}.bar.on .fl{background:var(--g)}.bar.on .l b{color:var(--gd)}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
 .stats div{background:rgba(255,255,255,.16);border-radius:10px;padding:8px}
 .stats span{display:block;font-size:12px;opacity:.9}.stats b{font-size:17px}
 #brk .r{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
@@ -168,7 +168,7 @@ footer{max-width:880px;margin:0 auto;padding:14px 16px 28px;font-size:12px;color
   <button class="copy" id="copy" type="button">결과 복사 (카톡 붙여넣기용)</button>
   <div class="ok" id="ok"></div>
   <details id="moreBox">
-    <summary>그 외 11개 항목 (지금 가격으론 위탁 유지)</summary>
+    <summary>그 외 11개 항목 (수익보다 당일 결과용)</summary>
     <div id="rest"></div>
   </details>
   <details>
@@ -177,30 +177,30 @@ footer{max-width:880px;margin:0 auto;padding:14px 16px 28px;font-size:12px;color
     <button class="reset" id="reset" type="button">기본값으로 되돌리기</button>
   </details>
 </div>
-<footer>2027년 검체검사 위·수탁 개편 예상 수가 기준 추정치입니다. 운영비·부가세는 넣지 않았고 수익을 보장하지 않습니다.</footer>
+<footer>2027년 수가와 원내검사 FAQ(ver.1217) 카트리지 공급가 기준 추정치입니다. 운영비·부가세는 넣지 않았고 수익을 보장하지 않습니다.</footer>
 
 <script>
 {
 const R=f=>Math.round(f*0.2175/10)*10;
 const T=(id,nm,fee,cart,norm,out,tmp)=>({id,nm,fee,cart,norm:norm??cart,out:out??R(fee),n:0,tmp:!!tmp});
 const DEF={dev:3300000,devN:4400000,items:[
- T('a1c','당화혈색소(HbA1c)',8630,2300,2673,1880),
- T('hdl','HDL 콜레스테롤',5170,2420,null,1120),
- T('crp','CRP(염증 수치)',5040,2890,null,1100),
+ T('a1c','당화혈색소(HbA1c)',8630,2200,null,1880),
+ T('hdl','HDL 콜레스테롤',5170,2510,null,1130),
+ T('crp','CRP(염증 수치)',5040,2930,null,1100),
  T('tg','중성지방(TG)',3050,2200,null,660),
  T('glu','혈당(GLU)',1570,1555),
- T('alt','ALT(간 효소)',1560,1950,null,null,1),
- T('ast','AST(간 효소)',1600,1950,null,null,1),
- T('ggt','GGT(감마지티피)',2900,2989,null,null,1),
- T('amy','아밀라아제(AMY)',2270,2448,null,null,1),
- T('bun','BUN(혈액요소질소)',1440,1782,null,null,1),
- T('cre','크레아티닌(CRE)',1580,1944,null,null,1),
- T('ck','CK(근육효소)',2010,2720,null,null,1),
- T('tc','총콜레스테롤(TC)',1270,1826,null,null,1),
- T('hb','혈색소(Hb)',980,1105,null,null,1),
- T('ua','요산(UA)',2040,2290,null,null,1)]};
+ T('alt','ALT(간 효소)',1560,1520),
+ T('ast','AST(간 효소)',1600,1560),
+ T('ggt','GGT(감마지티피)',2900,2600),
+ T('amy','아밀라아제(AMY)',2270,2070),
+ T('bun','BUN(혈액요소질소)',1440,1420),
+ T('cre','크레아티닌(CRE)',1580,1560),
+ T('ck','CK(근육효소)',2010,1910),
+ T('tc','총콜레스테롤(TC)',1270,1270,null,280),
+ T('hb','혈색소(Hb)',980,980),
+ T('ua','요산(UA)',2040,2000)]};
 DEF.items.slice(0,4).forEach(it=>it.n=10);
-const MAIN=4,KEY='tas-calc-v4';
+const MAIN=4,KEY='tas-calc-v5';
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.items||S.items.length!==DEF.items.length)S=JSON.parse(JSON.stringify(DEF));
@@ -229,7 +229,7 @@ function rows(){
 }
 function sets(){
  const f=(k,l,v,i)=>`<label>${l}<input class="n" type="number" inputmode="numeric" value="${v}" data-k="${k}" ${i!=null?`data-i="${i}"`:''}></label>`;
- $('set').innerHTML=`<fieldset><legend>장비</legend>${f('dev','사전예약가(원)',S.dev)}${f('devN','정가(원)',S.devN)}</fieldset>`+S.items.map((it,i)=>`<fieldset><legend>${it.nm}</legend>${f('fee','2027 수가(원)',it.fee,i)}${f('cart','카트리지 사전예약(원)',it.cart,i)}${f('norm','카트리지 정가(원)',it.norm,i)}${f('out','위탁 시 남는 금액(원)',it.out,i)}</fieldset>`).join('');
+ $('set').innerHTML=`<fieldset><legend>장비</legend>${f('dev','사전예약가(원)',S.dev)}${f('devN','정가(원)',S.devN)}</fieldset>`+S.items.map((it,i)=>`<fieldset><legend>${it.nm}</legend>${f('fee','2027 수가(원)',it.fee,i)}${f('cart','카트리지(원)',it.cart,i)}${f('out','위탁 시 남는 금액(원)',it.out,i)}</fieldset>`).join('');
 }
 function calc(){
  const m=sum(gP), mN=sum(gN);
@@ -240,7 +240,7 @@ function calc(){
  $('cI').textContent=won(sum(it=>it.fee-it.cart))+'원';
  const p3=m*36-S.dev, n3=mN*36-S.devN, d3=p3-n3;
  $('d3').textContent=man(d3);
- $('s2').textContent=`장비값 ${man(S.devN-S.dev)} + 카트리지값 ${man((m-mN)*36)}`;
+ $('s2').textContent=`정가 440만 원 대신 330만 원 · 장비값 ${man(S.devN-S.dev)} 절약`;
  $('hero2').classList.toggle('neg',d3<=0);
  const W=sum(it=>it.out), I=sum(it=>it.fee-it.cart), mx=Math.max(W,I,1);
  const bar=(l,v,mxv,on)=>`<div class="bar ${on?'on':''}"><div class="l"><span>${l}</span><b class="n">${won(v)}원</b></div><div class="tr"><div class="fl" style="width:${Math.max(0,v)/mxv*100}%"></div></div></div>`;
@@ -248,11 +248,11 @@ function calc(){
  const mx2=Math.max(p3,n3,1);
  $('bars2').innerHTML=bar('1월 이후 정가 구매',n3,mx2,0)+bar('사전예약 구매',p3,mx2,1);
  const sh=(m>0&&mN>0)?(S.devN/mN-S.dev/m).toFixed(1)+'개월':'-';
- $('st1').textContent=sh;$('st2').textContent=man(S.devN-S.dev);$('st3').textContent=man((m-mN)*36);
- $('brk').innerHTML=`<div class="r"><span>장비값 할인 (440만 → 330만)</span><b class="n">${man(S.devN-S.dev)}</b></div><div class="r"><span>당화혈색소 카트리지 할인 × 36개월</span><b class="n">${man((m-mN)*36)}</b></div><div class="r t"><span>합계</span><b class="n">${man(d3)}</b></div>`;
+ $('st1').textContent=sh;$('st2').textContent=man(S.devN-S.dev);
+ $('brk').innerHTML=`<div class="r"><span>장비값 할인 (440만 → 330만)</span><b class="n">${man(S.devN-S.dev)}</b></div><div class="r t"><span>합계</span><b class="n">${man(d3)}</b></div>`;
  const a1=S.items[0];
  const r=(l,x,y,c)=>`<tr class="${c||''}"><td>${l}</td><td class="on n">${x}</td><td class="n">${y}</td></tr>`;
- $('ctb').innerHTML=r('장비값',man(S.dev),man(S.devN))+r('당화혈색소 카트리지',won(a1.cart)+'원',won(a1.norm)+'원')+r('한 달 추가 이익',sgn(m)+'원',sgn(mN)+'원')+r('장비비 회수',pb(S.dev,m),pb(S.devN,mN))+r('3년 누적(장비비 뺀)',man(p3),man(n3),'last');
+ $('ctb').innerHTML=r('장비값',man(S.dev),man(S.devN))+r('한 달 추가 이익',sgn(m)+'원',sgn(mN)+'원')+r('장비비 회수',pb(S.dev,m),pb(S.devN,mN))+r('3년 누적(장비비 뺀)',man(p3),man(n3),'last');
  save();
 }
 function txt(){
@@ -268,7 +268,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{
  const t=e.target;if(t.tagName!=='INPUT')return;
  const v=Math.max(0,+t.value||0);
- if(t.dataset.k){if(t.dataset.k==='dev'||t.dataset.k==='devN')S[t.dataset.k]=v;else S.items[+t.dataset.i][t.dataset.k]=v;rows();calc();return}
+ if(t.dataset.k){if(t.dataset.k==='dev'||t.dataset.k==='devN')S[t.dataset.k]=v;else S.items[+t.dataset.i][t.dataset.k]=v;if(t.dataset.k==='cart')S.items[+t.dataset.i].norm=v;rows();calc();return}
  if(t.dataset.i!=null){S.items[+t.dataset.i].n=v;calc()}
 });
 document.addEventListener('focusin',e=>{if(e.target.type==='number')e.target.select()});
