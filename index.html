@@ -2,280 +2,531 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>타스컴 수익시뮬레이션</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>심플렉스 타스 수익시뮬레이션</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120c08);--ink:light-dark(#0b0b10,#f3eeea);--mut:light-dark(#5d6470,#b3a79f);--line:light-dark(#e3e7ec,#33261c);--card:light-dark(#f6f8fa,#1c130d);--g:#F37021;--gd:light-dark(#C4520E,#FFB27D);--mist:light-dark(#FFF2E9,#2a170c);--red:light-dark(#6b7280,#9ca3af)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{
+ --g:#F37021;--gd:#C4520E;--gl:#FFF2E9;--gb:#FFD9BF;
+ --ink:#17191f;--mut:#5f6673;--hint:#8a909b;--line:#e8eaee;--bg:#f5f6f8;--card:#fff;--soft:#f6f7f9;
+ --r:18px;--font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
-.n{font-family:"Space Grotesk","Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums}
-.box{max-width:880px;margin:0 auto;padding:0 16px}
-button,input{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--g);outline-offset:2px}
-.minus{color:var(--red)!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);letter-spacing:-.02em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit;letter-spacing:inherit;margin:0}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+input{border:0;background:none;min-width:0}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px;border-radius:6px}
 [hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.n{font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.wrap{width:min(1120px,100% - 28px);margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+h2{font-size:17px;margin:0;font-weight:800;letter-spacing:-.04em}
+.sub{font-size:13px;color:var(--mut)}
+
+/* top */
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:56px;gap:10px}
+.brand{font-weight:800;font-style:italic;font-size:19px;letter-spacing:-.05em}
+.brand b{color:var(--g)}
+.top .t{font-size:14px;font-weight:700;color:var(--mut)}
+
+main{padding:14px 0 30px;display:flex;flex-direction:column;gap:12px}
+
+/* lead */
+.lead{padding:16px;display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center}
+.lead img{width:96px;height:96px;object-fit:contain}
+.lead p{margin:0;font-size:13px;color:var(--mut)}
+.lead h1{margin:2px 0 4px;font-size:22px;line-height:1.3;font-weight:800;letter-spacing:-.05em}
+.lead h1 em{font-style:normal;color:var(--g)}
+.lead .kinds{font-size:14px;color:var(--mut)}
+.lead .kinds b{color:var(--ink)}
+.hba{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px;display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:14px}
+.hba .h{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}
+.hba .h b{font-size:15px}.hba .h span{font-size:12px;color:var(--hint)}
+.hba span{color:var(--mut)}.hba i{font-style:normal;text-align:right}
+.hba .eq{border-top:1px solid var(--line);padding-top:6px;margin-top:3px;font-weight:800;color:var(--ink)}
+.hba .eq+.eq{color:var(--g);font-size:20px}
+
+/* tests palette */
+.tests{padding:16px}
+.tests .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.grp{margin-top:12px}
+.grp .gn{font-size:13px;font-weight:800;color:var(--gd);margin-bottom:6px}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.chip{border:1px solid var(--line);border-radius:10px;background:#fff;min-height:48px;padding:5px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
+.chip b{font-size:14px}.chip span{font-size:11.5px;color:var(--mut)}
+.chip[aria-pressed=true]{border-color:var(--g);background:var(--gl)}
+.chip[aria-pressed=true] b{color:var(--gd)}
+.chip.auto{background:var(--soft);border-style:dashed;cursor:default}
+.pick{margin-top:12px;border-radius:12px;background:var(--soft);padding:10px 12px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pick b{color:var(--gd)}
+.btn{min-height:40px;padding:0 14px;border-radius:10px;font-weight:700;font-size:14px;background:var(--ink);color:#fff;white-space:nowrap}
+.btn.line{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.35;cursor:default}
+
+/* metrics */
+.metrics{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:8px;position:sticky;top:0;z-index:20;background:var(--bg);padding:8px 0;margin:-8px 0}
+.metric{padding:12px 12px 11px;border-radius:16px;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;min-height:104px}
+.metric .k{font-size:12.5px;font-weight:700;color:var(--mut)}
+.metric .v{font-size:clamp(15px,4.3vw,28px);font-weight:800;line-height:1.15;margin:6px 0 4px;white-space:nowrap}
+.metric .v small{font-size:.55em;margin-left:2px}
+.metric .s{font-size:11.5px;color:var(--mut);line-height:1.35}
+.metric.hero{background:var(--g);border-color:var(--g);color:#fff}
+.metric.hero .k,.metric.hero .s{color:#fff}
+.metric.hero .v{font-size:clamp(24px,7vw,40px)}
+.metric.hero.bad{background:#6b7280;border-color:#6b7280}
+
+/* conditions */
+.cond{padding:16px}
+.cond .head{display:flex;justify-content:space-between;align-items:center}
+.reset{font-size:13px;color:var(--mut)}
+.f{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.f>label,.f>.fl{font-weight:700;font-size:15px}
+.f .fl small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
+.seg{display:flex;background:var(--soft);border-radius:11px;padding:3px;gap:3px}
+.seg button{flex:1;min-height:38px;border-radius:9px;font-size:14px;font-weight:700;color:var(--mut);padding:0 10px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:#fff;color:var(--gd);box-shadow:0 1px 3px #0000001f}
+.price{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.price .seg button{min-height:44px;line-height:1.2}
+.price .seg button small{display:block;font-size:11px;font-weight:500}
+.money{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;padding:0 10px;min-height:42px;gap:4px;font-size:14px;color:var(--mut);background:#fff}
+.money input{width:70px;text-align:right;font-size:17px;font-weight:800;color:var(--gd)}
+.money:focus-within{border-color:var(--g)}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:#fff;flex:none}
+.step button{width:40px;height:42px;font-size:20px;color:var(--mut)}
+.step input{width:44px;text-align:center;font-size:17px;font-weight:800;height:42px}
+.step span{font-size:13px;color:var(--mut);margin-right:2px}
+.step.on{border-color:var(--g);background:var(--gl)}
+.step.on input{color:var(--gd)}
+.mode{margin:14px 0 4px}
+.gl{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.gl:last-child{border-bottom:0}
+.gl .nm{font-weight:700;font-size:15px}
+.gl.on .nm{color:var(--gd)}
+.gl .cd{font-size:12px;color:var(--mut)}
+.gl .x{font-size:12px;color:var(--hint);text-decoration:underline;margin-left:6px}
+.total{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin-top:4px}
+.total b{color:var(--gd)}
+.cnt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.cnt label{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px;font-weight:700;gap:4px}
+.cnt label.on{border-color:var(--gb);background:var(--gl)}
+.cnt input{width:56px;text-align:right;font-size:16px;font-weight:800}
+.cnt label.on input{color:var(--gd)}
+.note{font-size:12.5px;color:var(--mut);line-height:1.6;margin:8px 0 0}
+details.opt{border-top:1px solid var(--line);margin-top:12px}
+details.opt summary{list-style:none;cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:700;color:var(--mut)}
+details.opt summary::-webkit-details-marker{display:none}
+details.opt summary:after{content:"＋";font-weight:400}
+details.opt[open] summary:after{content:"－"}
+.outside{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;padding:0 12px;min-height:44px;gap:6px;color:var(--mut);font-size:14px}
+.outside input{flex:1;text-align:right;font-size:16px;font-weight:700;color:var(--ink)}
+.outside:focus-within{border-color:var(--g)}
+.qual .seg button{font-size:13px}
+
+/* results */
+.box{padding:16px}
+.cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px;font-size:13px}
+.cmp div{display:flex;flex-direction:column;gap:2px}.cmp div+div{border-left:1px solid var(--line);padding-left:12px}
+.cmp span{color:var(--mut)}.cmp b{font-size:16px}
+.goals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--gl);border-radius:12px;padding:10px 0;margin-top:10px}
+.goals div{text-align:center;display:flex;flex-direction:column;gap:2px}
+.goals div+div{border-left:1px solid var(--gb)}
+.goals span{font-size:12px;color:var(--mut)}
+.goals b{font-size:20px;color:var(--gd)}.goals b small{font-size:.6em;margin-left:1px;color:var(--mut)}
+.chart{position:relative;height:220px;margin-top:6px}
+.chart svg{width:100%;height:100%;display:block;overflow:visible}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--mut);margin-top:8px}
+.legend i{display:inline-block;vertical-align:middle;margin-right:5px}
+.lg1{width:10px;height:10px;border-radius:50%;background:var(--g)}
+.lg2{width:16px;border-top:2px dashed #5f6673}
+.period button{min-height:32px;font-size:12.5px;padding:0 9px}
+.bal{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--gl);border-radius:12px;padding:12px 14px;margin-top:10px;font-size:14px;font-weight:700;color:var(--gd)}
+.bal b{font-size:19px}
+.bal.loss{background:var(--soft);color:var(--mut)}
+.years{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.years>div{border:1px solid var(--line);border-radius:12px;padding:10px}
+.years .y{font-size:13px;font-weight:800}
+.years .v{font-size:clamp(15px,4.4vw,21px);font-weight:800;color:var(--gd);margin:4px 0 2px;white-space:nowrap}
+.years .v.neg{color:var(--mut)}
+.years .s{font-size:11.5px;color:var(--mut)}
+.flow{display:grid;grid-template-columns:1fr;gap:0;margin-top:10px;background:var(--soft);border-radius:12px;padding:6px 14px}
+.flow div{display:flex;justify-content:space-between;padding:7px 0;font-size:14px}
+.flow div span{color:var(--mut)}
+.flow .sum{border-top:1px solid var(--line);font-weight:800;color:var(--gd);font-size:16px}
+.flow .sum span{color:var(--gd)}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+th,td{padding:9px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:12px;color:var(--mut);font-weight:500;background:var(--soft)}
+td b{font-weight:800}
+td small{display:block;font-size:11.5px;color:var(--mut)}
+tfoot td{font-weight:800;background:var(--soft)}
+td.m{color:var(--gd);font-weight:800}
+.empty{padding:20px 0;text-align:center;color:var(--mut);font-size:14px}
+.copy{width:100%;min-height:52px;border-radius:14px;background:var(--ink);color:#fff;font-weight:800;font-size:16px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;z-index:50}
+footer{font-size:12px;color:var(--mut);line-height:1.65;padding:6px 2px 0}
+footer summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center}
+footer p{margin:6px 0}
+.sign{margin-top:8px;color:var(--hint)}
+
+/* desktop */
+@media(min-width:900px){
+ main{display:grid;grid-template-columns:380px minmax(0,1fr);gap:14px;align-items:start}
+ .lead,.tests{grid-column:1/-1}
+ .lead{grid-template-columns:120px 1fr 320px;padding:18px 22px}
+ .lead img{width:120px;height:120px}
+ .lead h1{font-size:28px}
+ .hba{grid-column:auto;border-top:0;border-left:1px solid var(--line);padding:0 0 0 22px}
+ .chips{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .pal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+ .pal .chips{grid-template-columns:1fr}
+ .lead{grid-row:1}.tests{grid-row:2}
+ .cond{grid-column:1;grid-row:3;position:sticky;top:12px}
+ .res{grid-column:2;grid-row:3;display:flex;flex-direction:column;gap:12px}
+ footer{grid-column:1/-1;grid-row:4}
+ .metrics{position:static;margin:0;padding:0}
+ .metric{min-height:128px;padding:16px}
+}
+@media(max-width:899px){
+ .res{display:contents}
+ .lead{order:1}.metrics{order:2}.cond{order:3}#cmpBox{order:5}
+ .res>section{order:6}.copy{order:7}.tests{order:8}footer{order:9}
+}
+@media(max-width:380px){.metric{padding:10px 8px}.metric .k{font-size:11.5px}.metric .s{font-size:10.5px}}
 </style>
 </head>
 <body>
+<header class="top"><div class="wrap"><div class="brand">Simplex<b>TAS</b></div><div class="t">심플렉스 타스 수익시뮬레이션</div></div></header>
 
-<style>
-header{padding:20px 0 6px}
-h1{font-size:clamp(26px,6vw,40px);line-height:1.1;margin:0;font-weight:900;letter-spacing:-.02em}
-.offer{margin:6px 0 0;font-size:14px;color:var(--mut)}
-.offer b{color:var(--ink)}
-.ask{font-size:17px;font-weight:700;margin:18px 0 4px}
-.sub0{margin:6px 0 0;font-size:14px;color:var(--mut)}
-.offerbox{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--mist);border:1px solid var(--g);font-size:14px}
-.offerbox s{color:var(--mut);margin:0 2px}.offerbox span{color:var(--mut);font-size:13px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.row .nm{font-weight:700}
-.row .sub{font-size:13px;color:var(--mut)}
-.row .sub b{color:var(--gd)}
-.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
-.step button{width:44px;height:48px;border:0;background:transparent;font-size:22px;cursor:pointer}
-.step input{width:72px;height:48px;border:0;background:transparent;text-align:center;font-size:20px;font-weight:700}
-.step input::-webkit-inner-spin-button{display:none}
-</style>
-<header class="box">
-  <h1>타스컴 수익시뮬레이션</h1>
-  <p class="sub0">SimplexTAS 101 · 원내 혈액검사(POCT) 도입 시 위탁 대비 손익</p>
-  <div class="offerbox"><b>사전예약 12월 31일까지</b> · 장비 <b class="n">330만 원</b> <s class="n">440만 원</s> · 2027년 당화혈색소 카트리지 <b class="n">2,200원</b><br><span>2027년 1월 1일 검체검사 위·수탁 개편 시행에 맞춰 원내 검사로 전환하는 경우를 계산합니다.</span></div>
-</header>
-
-<style>
-.tabs{position:sticky;top:0;z-index:5;background:var(--bg);margin-top:14px;border-bottom:1px solid var(--line)}
-.tabs .box{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.tabs a{display:flex;align-items:center;justify-content:center;min-height:50px;text-decoration:none;color:var(--mut);font-weight:700;font-size:16px;border-bottom:3px solid transparent}
-.tabs a[aria-selected=true]{color:var(--ink);border-color:var(--g)}
-.hero{background:var(--g);color:#fff}
-.hero.neg{background:#5d6470}
-.hero .in{max-width:880px;margin:0 auto;padding:18px 16px 20px}
-.hero .k{font-size:15px;opacity:.95}
-.hero .big{font-size:clamp(44px,12vw,76px);font-weight:700;line-height:1.05}
-.hero .big small{font-size:.4em;margin-left:4px}
-.hero .s{font-size:14px;opacity:.95;margin-top:4px}
-.res{max-width:880px;margin:0 auto;padding:16px 16px 0}
-.vs2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.vs2>div{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card)}
-.vs2>div.on{border:2px solid var(--g);background:var(--mist)}
-.vs2 .t{font-size:14px;color:var(--mut)}
-.vs2 .v{font-size:clamp(24px,6vw,32px);font-weight:700}
-.vs2 .on .v{color:var(--gd)}
-.note{font-size:14px;color:var(--mut);margin:10px 0 0}
-.ct{width:100%;border-collapse:collapse;font-size:15px}
-.ct th,.ct td{padding:11px 6px;border-bottom:1px solid var(--line);text-align:right}
-.ct th:first-child,.ct td:first-child{text-align:left;color:var(--mut);font-weight:500}
-.ct thead th{font-size:14px;color:var(--mut)}
-.ct thead th.on{color:var(--gd)}
-.ct td.on{font-weight:700}
-.ct tr.last td{font-size:18px;font-weight:700}
-.ct tr.last td.on{color:var(--gd)}
-</style>
-<nav class="tabs" aria-label="시트">
-  <div class="box" role="tablist">
-    <a href="#pocket" id="t1" role="tab">① 원내 vs 위탁</a>
-    <a href="#presale" id="t2" role="tab">② 사전예약 vs 정가</a>
+<main class="wrap">
+ <section class="card lead" aria-label="제품 요약">
+  <img src="data:image/webp;base64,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" alt="심플렉스 타스 장비">
+  <div>
+   <p>원내 혈액검사(POCT) · 2027년 원내검사 수익</p>
+   <h1>장비 한 대로 <em>17종</em> 검사 결과</h1>
+   <div class="kinds">직접 측정 <b>15종</b> + 자동 계산 <b>2종</b> · 13분</div>
   </div>
-</nav>
-
-<section id="p1" role="tabpanel" aria-labelledby="t1">
-  <div class="hero" id="hero" aria-live="polite"><div class="in">
-    <div class="k">원내 검사로 바꾸면 한 달에 더 남는 돈</div>
-    <div class="big n"><span id="mon"></span><small>원</small></div>
-    <div class="s n" id="s1"></div>
-  </div></div>
-  <div class="res">
-    <div class="why">
-      <div><b>위탁</b><span>수가 × 87% × 25% ≈ 약 22%만 의원 몫</span></div>
-      <div><b>원내</b><span>수가 100% − 카트리지값</span></div>
-      <div><b>결과</b><span>진료 중 바로 결과 설명 · 재내원 감소</span></div>
-    </div>
-    <h3 class="h3">한 달 기준 의원에 남는 돈</h3>
-    <div class="bars" id="bars"></div>
-    <div class="vs2">
-      <div><div class="t">위탁하면 한 달에</div><div class="v n" id="cW"></div></div>
-      <div class="on"><div class="t">원내에서 하면 한 달에</div><div class="v n" id="cI"></div></div>
-    </div>
-    <p class="note">위탁은 2027년부터 위탁 수가 87% 적용 후 의원 몫 25%(구분지급)로, 수가의 약 22%만 의원에 남습니다. 원내 검사는 수가 100%를 청구하고 카트리지값만 빠집니다. 장비비는 아래 회수 기간으로 따로 봅니다.</p>
+  <div class="hba n">
+   <div class="h"><b>당화혈색소(HbA1c)</b><span>2027년 · 질가산 전</span></div>
+   <span>의원 수가</span><i>8,630원</i>
+   <span>카트리지 공급가</span><i>2,200원</i>
+   <span class="eq">1건당 원내 수익</span><i class="eq">6,430원</i>
   </div>
-</section>
+ </section>
 
-<section id="p2" role="tabpanel" aria-labelledby="t2" hidden>
-  <div class="hero" id="hero2" aria-live="polite"><div class="in">
-    <div class="k">사전예약으로 사면 3년 동안 더 남는 돈</div>
-    <div class="big n" id="d3"></div>
-    <div class="s n" id="s2"></div>
-    <div class="stats"><div><span>장비비 회수 단축</span><b class="n" id="st1"></b></div><div><span>장비값 차이</span><b class="n" id="st2"></b></div></div>
-  </div></div>
-  <div class="res">
-    <table class="ct">
-      <thead><tr><th></th><th class="on">사전예약</th><th>1월 이후 정가</th></tr></thead>
-      <tbody id="ctb"></tbody>
-    </table>
-    <h3 class="h3">3년 누적 이익 비교 (장비비 뺀 금액)</h3>
-    <div class="bars" id="bars2"></div>
-    <h3 class="h3">사전예약으로 더 남는 돈 내역</h3>
-    <div id="brk"></div>
-    <div class="tip"><b>카트리지 가격 기준</b> 원내검사 FAQ(ver.1217)의 2027년 공급가입니다. 당화혈색소 카트리지는 사전예약과 상관없이 2,200원이고, 사전예약 혜택은 장비값 110만 원 할인입니다.</div>
+ <div class="res">
+  <div class="metrics" aria-live="polite">
+   <div class="metric hero" id="mHero"><div class="k">장비비 회수 기간</div><div class="v n" id="mRepay"></div><div class="s" id="mRepayS"></div></div>
+   <div class="metric"><div class="k">월 원내 수익</div><div class="v n" id="mMonth"></div><div class="s" id="mMonthS"></div></div>
+   <div class="metric"><div class="k">연간 원내 수익</div><div class="v n" id="mYear"></div><div class="s">장비비 차감 전</div></div>
   </div>
-</section>
 
-<style>
-.inp{max-width:880px;margin:22px auto 0;padding:0 16px}
-.inp h2{font-size:20px;margin:0}
-.pre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 4px}
-.pre button{min-height:60px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;font-size:13px;font-weight:700;line-height:1.3;padding:6px}
-.pre button small{font-weight:400;color:var(--mut)}
-.h3{font-size:16px;margin:20px 0 8px}
-.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:6px}
-.why div{border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px;background:var(--card)}
-.why b{display:block;font-size:15px}.why span{color:var(--mut)}
-.bars{margin-bottom:14px}
-.bar{margin:8px 0}.bar .l{display:flex;justify-content:space-between;font-size:14px}
-.bar .tr{height:22px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:3px}
-.bar .fl{height:100%;background:var(--mut);border-radius:6px}.bar.on .fl{background:var(--g)}.bar.on .l b{color:var(--gd)}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
-.stats div{background:rgba(255,255,255,.16);border-radius:10px;padding:8px}
-.stats span{display:block;font-size:12px;opacity:.9}.stats b{font-size:17px}
-#brk .r{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
-#brk .r.t{font-weight:700;color:var(--gd);font-size:17px}
-.tip{margin-top:14px;padding:12px 14px;border-radius:12px;border:1px dashed var(--mut);font-size:14px}
-.tip b{display:block;margin-bottom:2px}
-.tail{max-width:880px;margin:0 auto;padding:18px 16px 0}
-.copy{width:100%;min-height:50px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer;font-size:16px}
-.ok{font-size:13px;color:var(--gd);min-height:20px;margin-top:6px;text-align:center}
-details{margin-top:8px;border-top:1px solid var(--line)}
-summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-size:15px;color:var(--mut)}
-.tag{white-space:nowrap;display:inline-block;font-size:11px;font-weight:700;color:var(--red);border:1px solid currentColor;border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:2px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;padding:6px 0 10px}
-.grid fieldset{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0}
-.grid legend{font-weight:700;font-size:14px;padding:0 4px}
-.grid label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;margin:6px 0}
-.grid input{width:110px;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);text-align:right}
-.reset{min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--card);border-radius:10px;cursor:pointer;margin-bottom:8px}
-footer{max-width:880px;margin:0 auto;padding:14px 16px 28px;font-size:12px;color:var(--mut)}
-</style>
-<section class="inp">
-  <h2>월 검사 건수 입력</h2>
-  <p class="ask">지난달 위탁 보낸 건수를 넣어 주세요</p>
-  <div id="main"></div>
-</section>
-<div class="tail">
+  <section class="card box" id="cmpBox" hidden>
+   <h2>수탁검사 대비 추가 수익</h2>
+   <div class="cmp n">
+    <div><span>기존 수탁 월 수익</span><b id="cOut"></b></div>
+    <div><span>월 추가 수익</span><b id="cAdd"></b></div>
+    <div><span>원내 수익 기준 회수</span><b id="cRepay"></b></div>
+   </div>
+   <p class="note" id="cNote"></p>
+  </section>
+
+  <section class="card box">
+   <h2 id="goalTitle">장비비 회수에 필요한 하루 환자 수</h2>
+   <div class="goals n" id="goals"></div>
+   <p class="note" id="goalNote"></p>
+  </section>
+
+  <section class="card box">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+    <h2>장비비 회수 추이</h2>
+    <div class="seg period" role="group" aria-label="기간"><button data-p="12" aria-pressed="true">1년</button><button data-p="24" aria-pressed="false">2년</button><button data-p="36" aria-pressed="false">3년</button><button data-p="60" aria-pressed="false">5년</button></div>
+   </div>
+   <div class="legend"><span><i class="lg1"></i><span id="lgLine">누적 원내 수익</span></span><span><i class="lg2"></i><span id="lgDev">장비 구입비</span></span></div>
+   <div class="chart"><svg id="chart" role="img" aria-label="장비비 회수 추이 그래프"></svg></div>
+   <div class="bal" id="bal"><span id="balL"></span><b class="n" id="balV"></b></div>
+  </section>
+
+  <section class="card box">
+   <h2>1 · 3 · 5년 누적 수익 <span class="sub" style="font-weight:500">장비비 차감 후</span></h2>
+   <div class="years n" id="years"></div>
+  </section>
+
+  <section class="card box">
+   <h2>월 수익 계산 내역 <span class="sub" style="font-weight:500" id="rateLabel"></span></h2>
+   <div class="flow n">
+    <div><span>월 수가 합계</span><b id="fGross"></b></div>
+    <div><span>− 카트리지 비용</span><b id="fCost"></b></div>
+    <div class="sum"><span>= 월 원내 수익</span><b id="fNet"></b></div>
+   </div>
+   <div id="tbl"></div>
+  </section>
+
   <button class="copy" id="copy" type="button">결과 복사 (카톡 붙여넣기용)</button>
-  <div class="ok" id="ok"></div>
-  <details id="moreBox">
-    <summary>그 외 11개 항목 (수익보다 당일 결과용)</summary>
-    <div id="rest"></div>
+ </div>
+
+ <section class="card cond" aria-label="우리 병원 조건">
+  <div class="head"><h2>우리 병원 조건</h2><button class="reset" id="reset" type="button">초기화</button></div>
+  <div class="price">
+   <div class="fl" style="font-weight:700;font-size:15px">장비 1대 구입가</div>
+   <div class="seg" role="group" aria-label="구입가">
+    <button data-price="330" aria-pressed="true">사전예약<small>12/31까지 · 330만</small></button>
+    <button data-price="440" aria-pressed="false">정가<small>1월 이후 · 440만</small></button>
+   </div>
+   <div style="display:flex;justify-content:flex-end"><label class="money"><span class="sr">직접 입력</span><input id="price" class="n" type="number" inputmode="numeric" min="0" aria-label="장비 1대 구입가(만 원)">만 원</label></div>
+  </div>
+  <div class="f">
+   <div class="fl">월 진료일 수<small>하루 목표 계산·환자 수 입력에 사용</small></div>
+   <div class="step"><button type="button" data-days="-1" aria-label="하루 빼기">−</button><input id="days" class="n" type="number" inputmode="numeric" min="1" max="31" aria-label="월 진료일 수"><span>일</span><button type="button" data-days="1" aria-label="하루 더하기">+</button></div>
+  </div>
+  <div class="seg mode" role="group" aria-label="입력 방식"><button data-mode="people" aria-pressed="true">조합별 하루 환자 수</button><button data-mode="counts" aria-pressed="false">항목별 월 건수</button></div>
+  <div id="peopleBox">
+   <div id="groups"></div>
+   <div class="total"><span>하루 합계</span><b class="n" id="dayTotal"></b></div>
+   <p class="note">같은 환자는 한 조합에만 넣으세요. 검사 항목에서 원하는 검사를 눌러 조합을 직접 만들 수 있습니다.</p>
+  </div>
+  <div id="countBox" hidden>
+   <div class="cnt" id="counts"></div>
+   <div class="total" style="margin-top:10px"><span>월 합계</span><b class="n" id="cntTotal"></b></div>
+  </div>
+  <details class="opt" id="outOpt">
+   <summary>기존 수탁검사 월 수익 (선택)</summary>
+   <label class="outside"><input id="outside" class="n" type="number" inputmode="numeric" min="0" placeholder="현재 월 차익 입력" aria-label="기존 수탁검사 월 수익(원)">원</label>
+   <p class="note">원내로 옮길 검사에서 지금 수탁기관을 통해 매달 남는 금액입니다. 입력하면 추가 수익 기준 회수 기간도 같이 보여줍니다.</p>
   </details>
-  <details>
-    <summary>계산 기준 바꾸기</summary>
-    <div class="grid" id="set"></div>
-    <button class="reset" id="reset" type="button">기본값으로 되돌리기</button>
+  <details class="opt qual">
+   <summary>검체검사 질가산 <span class="n" id="qState" style="font-weight:500;margin-left:auto;margin-right:8px"></span></summary>
+   <div class="seg" role="group" aria-label="질가산율" id="qSeg"><button data-q="0" aria-pressed="true">0%</button><button data-q="1">1%</button><button data-q="2">2%</button><button data-q="3">3%</button></div>
+   <p class="note">의원에 통보된 원내검사 가산율을 고르세요. 기본 수가에 적용해 1건당 10원 단위로 반올림한 추정치입니다.</p>
   </details>
-</div>
-<footer>2027년 수가와 원내검사 FAQ(ver.1217) 카트리지 공급가 기준 추정치입니다. 운영비·부가세는 넣지 않았고 수익을 보장하지 않습니다.</footer>
+ </section>
+
+ <section class="card tests" aria-label="검사 항목">
+  <div class="row"><h2>검사 항목 <span class="sub" style="font-weight:500">눌러서 1명당 원내 수익 보기</span></h2><button class="reset" id="allPick" type="button">전체 선택</button></div>
+  <div class="pal" id="pal"></div>
+  <div class="pick n" id="pick"><span id="pickTxt"></span><button class="btn" id="addGroup" type="button" disabled>조합 추가</button></div>
+ </section>
+
+ <footer>
+  <details><summary>계산 기준 및 유의사항</summary>
+   <p>2027년 의원급 검체검사 수가(질가산 전)와 2027년 카트리지 공급가(협의안) 기준 추정치입니다. 매월 같은 검사량과 단가를 가정합니다.</p>
+   <p>월 원내 수익 = 수가 합계 − 카트리지 비용. 장비비 회수 기간 = 장비 구입비 ÷ 월 원내 수익. 기존 수탁검사 월 수익을 입력하면 월 원내 수익에서 그 금액을 뺀 추가 수익 기준 회수 기간도 표시합니다.</p>
+   <p>하루 필요 환자 수 = (장비비 ÷ 목표 개월 + 기존 수탁 월 수익) ÷ (1명당 평균 원내 수익 × 월 진료일), 올림.</p>
+   <p>LDL 콜레스테롤과 요소(Urea)는 자동 계산값으로 별도 카트리지·청구가 없습니다. 인건비·운영비·부가세는 넣지 않았고, 실제 청구 가능 여부와 수익은 다를 수 있습니다.</p>
+  </details>
+  <div class="sign">대웅제약 · 심플렉스 타스(SimplexTAS)</div>
+ </footer>
+</main>
+<div class="toast" id="toast" hidden></div>
 
 <script>
-{
-const R=f=>Math.round(f*0.2175/10)*10;
-const T=(id,nm,fee,cart,norm,out,tmp)=>({id,nm,fee,cart,norm:norm??cart,out:out??R(fee),n:0,tmp:!!tmp});
-const DEF={dev:3300000,devN:4400000,items:[
- T('a1c','당화혈색소(HbA1c)',8630,2200,null,1880),
- T('hdl','HDL 콜레스테롤',5170,2510,null,1130),
- T('crp','CRP(염증 수치)',5040,2930,null,1100),
- T('tg','중성지방(TG)',3050,2200,null,660),
- T('glu','혈당(GLU)',1570,1555),
- T('alt','ALT(간 효소)',1560,1520),
- T('ast','AST(간 효소)',1600,1560),
- T('ggt','GGT(감마지티피)',2900,2600),
- T('amy','아밀라아제(AMY)',2270,2070),
- T('bun','BUN(혈액요소질소)',1440,1420),
- T('cre','크레아티닌(CRE)',1580,1560),
- T('ck','CK(근육효소)',2010,1910),
- T('tc','총콜레스테롤(TC)',1270,1270,null,280),
- T('hb','혈색소(Hb)',980,980),
- T('ua','요산(UA)',2040,2000)]};
-DEF.items.slice(0,4).forEach(it=>it.n=10);
-const MAIN=4,KEY='tas-calc-v5';
+'use strict';
+const TESTS=[
+ ['HbA1c','당화혈색소',8630,2200],['HDL','HDL 콜레스테롤',5170,2510],['TG','중성지방',3050,2200],['TC','총콜레스테롤',1270,1270],
+ ['CRP','C반응단백',5040,2930],['AST','간효소 GOT',1600,1250],['ALT','간효소 GPT',1560,1220],['GGT','감마지티피',2900,2270],
+ ['CRE','크레아티닌',1580,1240],['BUN','혈액요소질소',1440,1130],['GLU','혈당',1570,1230],['Hb','혈색소',980,770],
+ ['UA','요산',2040,1600],['AMY','아밀라아제',2270,1780],['CK','크레아틴키나아제',2010,1570]
+].map(([code,name,fee,price])=>({code,name,fee,price}));
+const ORDER=TESTS.map(t=>t.code);
+const BY=Object.fromEntries(TESTS.map(t=>[t.code,t]));
+const PANELS=[['당뇨·빈혈',['HbA1c','GLU','Hb']],['지질',['TC','TG','HDL']],['간 기능',['AST','ALT','GGT']],['신장·요산',['CRE','BUN','UA']],['염증·췌장·근육',['CRP','AMY','CK']]];
+const PLANS=[['hba','당화혈색소 단독',['HbA1c']],['dm','당뇨 검사',['HbA1c','GLU']],['dml','당뇨 · 지질 4종',['HbA1c','HDL','TG','TC']],['liver','간 기능 3종',['AST','ALT','GGT']],['kidney','신장 기능 2종',['CRE','BUN']]];
+const TERMS=[1,3,6,12],YEARS=[1,3,5],KEY='tas-sim-v6';
+const defaults=()=>({price:330,days:22,mode:'people',rate:0,outside:null,months:12,
+ groups:PLANS.map(([id,name,codes])=>({id,name,codes:[...codes],n:id==='dml'?5:0,custom:false})),
+ counts:Object.fromEntries(ORDER.map(c=>[c,0]))});
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S||!S.items||S.items.length!==DEF.items.length)S=JSON.parse(JSON.stringify(DEF));
-const $=id=>document.getElementById(id);
-const won=v=>Math.round(v).toLocaleString('ko-KR');
-const sgn=v=>(v>=0?'+':'')+won(v);
-const man=v=>{const m=v/10000;return (Math.abs(m)>=100?Math.round(m).toLocaleString('ko-KR'):m.toFixed(1))+'만 원'};
-const gP=it=>it.fee-it.cart-it.out, gN=it=>it.fee-it.norm-it.out;
-const sum=f=>S.items.reduce((s,it)=>s+f(it)*it.n,0);
-const pb=(d,m)=>m>0?'약 '+(d/m).toFixed(1)+'개월':'회수 안 됨';
+if(!S||!Array.isArray(S.groups)||!S.counts)S=defaults();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const nf=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:0});
+const num=v=>nf.format(v).replace('-','−');
+const won=v=>num(v)+'원';
+const sgn=v=>(v>0?'+':'')+num(v);
+const man=v=>{const m=v/10000;return (Math.abs(m)>=100?nf.format(Math.round(m)):(Math.round(m*10)/10).toLocaleString('ko-KR'))+'만'};
+const mCount=v=>!isFinite(v)?'회수 불가':v<.01?'0.01 미만':v.toLocaleString('ko-KR',{maximumFractionDigits:2,minimumFractionDigits:v>50?0:1});
+const payText=v=>v===0?'장비비 없음':!isFinite(v)?'회수 불가':'약 '+mCount(v)+'개월';
+const qFee=(fee,rate)=>Math.round(fee*(100+rate)/1000)*10;
+const derived=codes=>{const s=new Set(codes),n=[];if(['TC','TG','HDL'].every(c=>s.has(c)))n.push('LDL');if(s.has('BUN'))n.push('Urea');return n};
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-function route(){
- const two=location.hash==='#presale';
- $('p1').hidden=two;$('p2').hidden=!two;
- $('t1').setAttribute('aria-selected',!two);$('t2').setAttribute('aria-selected',two);
-}
-window.addEventListener('hashchange',route);
-
-const row=(it,i)=>{const g=gP(it);return `<div class="row"><div><div class="nm">${it.nm}${it.tmp?' <span class="tag">인하 예정</span>':''}</div><div class="sub">1건당 <b class="n ${g<0?'minus':''}">${sgn(g)}원</b></div></div>
- <div class="step"><button type="button" data-d="-10" data-i="${i}" aria-label="${it.nm} 10건 빼기">−</button><input id="in-${it.id}" class="n" type="number" inputmode="numeric" min="0" value="${it.n}" data-i="${i}" aria-label="${it.nm} 월 건수"><button type="button" data-d="10" data-i="${i}" aria-label="${it.nm} 10건 더하기">+</button></div></div>`};
-function rows(){
- $('main').innerHTML=S.items.slice(0,MAIN).map((it,i)=>row(it,i)).join('');
- $('rest').innerHTML=S.items.slice(MAIN).map((it,i)=>row(it,i+MAIN)).join('');
- if(S.items.slice(MAIN).some(it=>it.n>0))$('moreBox').open=true;
-}
-function sets(){
- const f=(k,l,v,i)=>`<label>${l}<input class="n" type="number" inputmode="numeric" value="${v}" data-k="${k}" ${i!=null?`data-i="${i}"`:''}></label>`;
- $('set').innerHTML=`<fieldset><legend>장비</legend>${f('dev','사전예약가(원)',S.dev)}${f('devN','정가(원)',S.devN)}</fieldset>`+S.items.map((it,i)=>`<fieldset><legend>${it.nm}</legend>${f('fee','2027 수가(원)',it.fee,i)}${f('cart','카트리지(원)',it.cart,i)}${f('out','위탁 시 남는 금액(원)',it.out,i)}</fieldset>`).join('');
-}
-function calc(){
- const m=sum(gP), mN=sum(gN);
- $('mon').textContent=sgn(m);
- $('s1').textContent=`1년 ${man(m*12)} · 장비비 회수 ${pb(S.dev,m)}`;
- $('hero').classList.toggle('neg',m<=0);
- $('cW').textContent=won(sum(it=>it.out))+'원';
- $('cI').textContent=won(sum(it=>it.fee-it.cart))+'원';
- const p3=m*36-S.dev, n3=mN*36-S.devN, d3=p3-n3;
- $('d3').textContent=man(d3);
- $('s2').textContent=`정가 440만 원 대신 330만 원 · 장비값 ${man(S.devN-S.dev)} 절약`;
- $('hero2').classList.toggle('neg',d3<=0);
- const W=sum(it=>it.out), I=sum(it=>it.fee-it.cart), mx=Math.max(W,I,1);
- const bar=(l,v,mxv,on)=>`<div class="bar ${on?'on':''}"><div class="l"><span>${l}</span><b class="n">${won(v)}원</b></div><div class="tr"><div class="fl" style="width:${Math.max(0,v)/mxv*100}%"></div></div></div>`;
- $('bars').innerHTML=bar('위탁',W,mx,0)+bar('원내 (카트리지값 뺀)',I,mx,1);
- const mx2=Math.max(p3,n3,1);
- $('bars2').innerHTML=bar('1월 이후 정가 구매',n3,mx2,0)+bar('사전예약 구매',p3,mx2,1);
- const sh=(m>0&&mN>0)?(S.devN/mN-S.dev/m).toFixed(1)+'개월':'-';
- $('st1').textContent=sh;$('st2').textContent=man(S.devN-S.dev);
- $('brk').innerHTML=`<div class="r"><span>장비값 할인 (440만 → 330만)</span><b class="n">${man(S.devN-S.dev)}</b></div><div class="r t"><span>합계</span><b class="n">${man(d3)}</b></div>`;
- const a1=S.items[0];
- const r=(l,x,y,c)=>`<tr class="${c||''}"><td>${l}</td><td class="on n">${x}</td><td class="n">${y}</td></tr>`;
- $('ctb').innerHTML=r('장비값',man(S.dev),man(S.devN))+r('한 달 추가 이익',sgn(m)+'원',sgn(mN)+'원')+r('장비비 회수',pb(S.dev,m),pb(S.devN,mN))+r('3년 누적(장비비 뺀)',man(p3),man(n3),'last');
- save();
-}
-function txt(){
- const m=sum(gP), mN=sum(gN);
- const L=S.items.filter(it=>it.n>0).map(it=>`- ${it.nm} ${it.n}건`).join('\n');
- return `[타스컴 수익시뮬레이션]\n${L}\n원내로 바꾸면 한 달 ${sgn(m)}원 (1년 ${man(m*12)})\n장비비 회수: 사전예약 ${pb(S.dev,m)} / 정가 ${pb(S.devN,mN)}\n사전예약 시 3년간 약 ${man((m*36-S.dev)-(mN*36-S.devN))} 더 이득\n※ 2027년 예상 수가 기준 추정치`;
+function compute(s){
+ const people=s.mode==='people';
+ const q=Object.fromEntries(ORDER.map(c=>[c,0]));
+ if(people){for(const g of s.groups)for(const c of g.codes)q[c]+=g.n*s.days}else for(const c of ORDER)q[c]=+s.counts[c]||0;
+ const items=TESTS.map(t=>{const fee=qFee(t.fee,s.rate);return {...t,fee,margin:fee-t.price,qty:q[t.code],bonus:fee-t.fee}});
+ const sum=f=>items.reduce((a,t)=>a+t.qty*f(t),0);
+ const gross=sum(t=>t.fee),cost=sum(t=>t.price),monthly=gross-cost,count=sum(()=>1),quality=sum(t=>t.bonus);
+ const daily=people?s.groups.reduce((a,g)=>a+g.n,0):null,patients=people?daily*s.days:null;
+ const device=Math.round((s.price||0)*10000);
+ const rec=net=>device===0?0:net>0?device/net:Infinity;
+ const compare=s.outside!==null&&s.outside!=='';
+ const flow=compare?monthly-s.outside:monthly;
+ const volume=people?patients:count;
+ const need=(months,unit,vol)=>{if(device===0)return 0;const target=device+months*(compare?s.outside:0);if(target<=0)return 0;if(!s.days||!vol||unit<=0)return Infinity;return Math.ceil(target*vol/(months*s.days*unit)-1e-9)};
+ const goals=volume?TERMS.map(m=>need(m,monthly,volume)):TERMS.map(()=>null);
+ return {items,gross,cost,monthly,count,quality,daily,patients,device,people,compare,flow,
+  repay:rec(monthly),repayFlow:rec(flow),annual:monthly*12,goals,average:volume?monthly/volume:null,volume,
+  repayAlt:s.price===330?(monthly>0?4400000/monthly:Infinity):(monthly>0?3300000/monthly:Infinity)};
 }
 
+/* ----- build static UI ----- */
+const pick=new Set();
+function buildPalette(){
+ $('pal').innerHTML=PANELS.map(([name,codes])=>`<div class="grp"><div class="gn">${name}</div><div class="chips">${codes.map(c=>`<button class="chip" data-code="${c}" aria-pressed="false"><b>${c}</b><span>${BY[c].name}</span></button>`).join('')}</div></div>`).join('')+
+ `<div class="grp"><div class="gn">자동 계산</div><div class="chips"><div class="chip auto"><b>LDL</b><span>콜레스테롤</span></div><div class="chip auto"><b>Urea</b><span>요소</span></div></div></div>`;
+}
+function drawPick(){
+ document.querySelectorAll('.chip[data-code]').forEach(b=>b.setAttribute('aria-pressed',pick.has(b.dataset.code)));
+ const codes=ORDER.filter(c=>pick.has(c));
+ if(!codes.length){$('pickTxt').innerHTML='검사를 누르면 1명당 원내 수익이 나옵니다.';$('addGroup').disabled=true;return}
+ const m=codes.reduce((a,c)=>a+qFee(BY[c].fee,S.rate)-BY[c].price,0);
+ const d=derived(codes);
+ $('pickTxt').innerHTML=`${codes.length}개 선택 · 1명당 <b>${sgn(m)}원</b>${d.length?' · '+d.join('·')+' 자동 계산':''}`;
+ $('addGroup').disabled=false;$('allPick').textContent=codes.length===ORDER.length?'선택 해제':'전체 선택';
+}
+function drawGroups(){
+ $('groups').innerHTML=S.groups.map((g,i)=>`<div class="gl ${g.n>0?'on':''}"><div><div class="nm">${esc(g.name)}${g.custom?`<button class="x" data-del="${i}" type="button">삭제</button>`:''}</div><div class="cd">${g.codes.join(' · ')}</div></div>
+ <div class="step ${g.n>0?'on':''}"><button type="button" data-g="${i}" data-d="-1" aria-label="${esc(g.name)} 한 명 빼기">−</button><input class="n" type="number" inputmode="numeric" min="0" value="${g.n}" data-gi="${i}" aria-label="${esc(g.name)} 하루 환자 수"><span>명</span><button type="button" data-g="${i}" data-d="1" aria-label="${esc(g.name)} 한 명 더하기">+</button></div></div>`).join('');
+}
+function drawCounts(){
+ $('counts').innerHTML=ORDER.map(c=>`<label class="${(+S.counts[c]||0)>0?'on':''}"><span>${c}</span><input class="n" type="number" inputmode="numeric" min="0" value="${+S.counts[c]||0}" data-c="${c}" aria-label="${BY[c].name} 월 건수"></label>`).join('');
+}
+function controls(){
+ document.querySelectorAll('[data-price]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.price===S.price)));
+ if(document.activeElement!==$('price'))$('price').value=S.price;
+ if(document.activeElement!==$('days'))$('days').value=S.days;
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===S.mode)));
+ $('peopleBox').hidden=S.mode!=='people';$('countBox').hidden=S.mode==='people';
+ document.querySelectorAll('[data-q]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.q===S.rate)));
+ $('qState').textContent=S.rate+'%';
+ if(document.activeElement!==$('outside'))$('outside').value=S.compare===undefined&&S.outside===null?'':S.outside??'';
+}
+
+/* ----- chart ----- */
+let period=12;
+function chart(r){
+ const svg=$('chart'),W=svg.clientWidth||600,H=svg.clientHeight||220;
+ const L=48,R=10,T=14,B=26,w=W-L-R,h=H-T-B;
+ const flow=r.compare?r.flow:r.monthly;
+ const pts=[...Array(period+1)].map((_,m)=>flow*m);
+ const maxV=Math.max(r.device,...pts,1),minV=Math.min(0,...pts);
+ const step=niceStep((maxV-minV)/4);
+ const top=Math.ceil(maxV/step)*step,bot=Math.floor(minV/step)*step;
+ const X=m=>L+w*m/period,Y=v=>T+h*(1-(v-bot)/(top-bot||1));
+ let s='';
+ for(let v=bot;v<=top+1;v+=step)s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eceef1"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#8a909b">${axis(v)}</text>`;
+ const tick=period<=12?(W<420?3:1):period<=24?(W<420?6:3):period<=36?6:12;
+ for(let m=0;m<=period;m+=tick)s+=`<text x="${X(m)}" y="${H-6}" text-anchor="middle" font-size="11" fill="#8a909b">${m===0?'도입':m+(m===period?'개월':'')}</text>`;
+ if(r.device>0)s+=`<line x1="${L}" x2="${W-R}" y1="${Y(r.device)}" y2="${Y(r.device)}" stroke="#5f6673" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+ const line=pts.map((v,m)=>`${m?'L':'M'}${X(m).toFixed(1)} ${Y(v).toFixed(1)}`).join(' ');
+ s+=`<path d="${line} L${X(period)} ${Y(Math.max(bot,0))} L${X(0)} ${Y(Math.max(bot,0))}Z" fill="#F37021" fill-opacity=".10"/>`;
+ s+=`<path d="${line}" fill="none" stroke="#F37021" stroke-width="2.6" stroke-linejoin="round"/>`;
+ const rp=r.compare?r.repayFlow:r.repay;
+ if(r.device>0&&isFinite(rp)&&rp<=period){
+  const px=X(rp),py=Y(r.device),lab=mCount(rp)+'개월 후 회수',bw=lab.length*7.4+18,bx=Math.min(Math.max(px-bw/2,L),W-R-bw);
+  s+=`<circle cx="${px}" cy="${py}" r="6" fill="#fff" stroke="#F37021" stroke-width="3"/><rect x="${bx}" y="${py-38}" width="${bw}" height="26" rx="8" fill="#17191f"/><text x="${bx+bw/2}" y="${py-21}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">${lab}</text>`;
+ }
+ svg.innerHTML=s;
+ const end=flow*period-r.device;
+ $('balL').textContent=`${period}개월 뒤 누적 ${r.compare?'추가':'원내'} 수익에서 장비비 차감`;
+ $('balV').textContent=won(end);$('bal').classList.toggle('loss',end<0);
+ $('lgLine').textContent=r.compare?'누적 추가 수익':'누적 원내 수익';
+ $('lgDev').textContent='장비 구입비 '+man(r.device)+' 원';
+}
+function niceStep(x){if(x<=0)return 100000;const p=Math.pow(10,Math.floor(Math.log10(x))),f=x/p;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p}
+function axis(v){return v===0?'0':Math.abs(v)>=1e8?(v/1e8).toLocaleString('ko-KR',{maximumFractionDigits:1})+'억':num(Math.round(v/10000))+'만'}
+
+/* ----- render ----- */
+let R;
+function render(){
+ R=compute(S);const r=R;
+ const rp=r.compare?r.repayFlow:r.repay;
+ $('mRepay').innerHTML=r.device===0?'장비비 없음':!isFinite(rp)?'회수 불가':`${mCount(rp)}<small>개월</small>`;
+ $('mRepayS').textContent=!isFinite(rp)||r.device===0?'월 '+(r.compare?'추가':'원내')+' 수익 0원 이하':`${Math.ceil(rp)}개월차부터 순수익 · ${man(r.device)} 원${r.compare?' · 추가 수익 기준':''}`;
+ $('mHero').classList.toggle('bad',!isFinite(rp));
+ $('mMonth').innerHTML=`${num(r.monthly)}<small>원</small>`;
+ $('mMonthS').textContent=r.people?`월 ${num(r.patients)}명 · ${num(r.count)}건`:`월 ${num(r.count)}건`;
+ $('mYear').innerHTML=`${num(r.annual)}<small>원</small>`;
+ // compare
+ $('cmpBox').hidden=!r.compare;
+ if(r.compare){$('cOut').textContent=won(S.outside);$('cAdd').textContent=sgn(r.flow)+'원';$('cRepay').textContent=payText(r.repay);
+  $('cNote').textContent='월 원내 수익에서 기존 수탁 월 수익을 빼서 계산했습니다. 위 장비비 회수 기간은 추가 수익 기준입니다.'}
+ // goals
+ const unit=r.people?'명':'건';
+ $('goalTitle').textContent='장비비 회수에 필요한 하루 '+(r.people?'환자 수':'검사 건수');
+ $('goals').innerHTML=TERMS.map((t,i)=>{const g=r.goals[i];return `<div><span>${t}개월 안에</span><b>${g===null?'-':!isFinite(g)?'불가':num(g)}<small>${g===null||!isFinite(g)?'':unit}</small></b></div>`}).join('');
+ $('goalNote').textContent=r.average===null?(r.people?'하루 환자 수를 넣으면 계산됩니다.':'월 건수를 넣으면 계산됩니다.'):
+  `${r.people?'1명':'1건'}당 평균 원내 수익 ${won(Math.round(r.average))} · 월 ${S.days}일 진료 · 지금 검사 비중 기준 최소 인원${r.compare?' (기존 수탁 수익 포함)':''}`;
+ chart(r);
+ // years
+ const flow=r.compare?r.flow:r.monthly;
+ $('years').innerHTML=YEARS.map(y=>{const v=flow*12*y-r.device;return `<div><div class="y">${y}년</div><div class="v ${v<0?'neg':''}">${num(v)}</div><div class="s">누적 ${r.compare?'추가':'원내'} ${num(flow*12*y)}</div></div>`}).join('');
+ // flow & table
+ $('rateLabel').textContent='2027년 의원급 · 질가산 '+S.rate+'% · 단위 원';
+ $('fGross').textContent=won(r.gross);$('fCost').textContent=won(r.cost);$('fNet').textContent=won(r.monthly);
+ const rows=r.items.filter(t=>t.qty>0);
+ $('tbl').innerHTML=rows.length?`<table class="n"><thead><tr><th>검사</th><th>월 건수</th><th>1건당</th><th>월 수익</th></tr></thead><tbody>${rows.map(t=>`<tr><td><b>${t.code}</b><small>${t.name}</small></td><td>${num(t.qty)}</td><td>${num(t.margin)}<small>${num(t.fee)} − ${num(t.price)}</small></td><td class="m">${num(t.margin*t.qty)}</td></tr>`).join('')}</tbody><tfoot><tr><td>합계</td><td>${num(r.count)}</td><td></td><td>${num(r.monthly)}</td></tr></tfoot></table>`:'<div class="empty">검사 건수를 넣으면 항목별 내역이 나옵니다.</div>';
+ $('dayTotal').textContent=`${num(r.daily??0)}명 · 월 ${num((r.daily??0)*S.days)}명`;
+ $('cntTotal').textContent=num(r.count)+'건';
+ drawPick();controls();save();
+}
+
+/* ----- events ----- */
+const clampInt=(v,lo,hi)=>Math.min(hi,Math.max(lo,Math.round(+v||0)));
 document.addEventListener('click',e=>{
- const d=e.target.closest('[data-d]');
- if(d){const it=S.items[+d.dataset.i];it.n=Math.max(0,(+it.n||0)+ +d.dataset.d);$('in-'+it.id).value=it.n;calc()}
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.code){pick.has(b.dataset.code)?pick.delete(b.dataset.code):pick.add(b.dataset.code);drawPick();return}
+ if(b.dataset.price){S.price=+b.dataset.price;render();return}
+ if(b.dataset.days){S.days=clampInt(S.days+ +b.dataset.days,1,31);render();return}
+ if(b.dataset.mode){if(S.mode!==b.dataset.mode&&b.dataset.mode==='counts'){const r=compute({...S,mode:'people'});if(!ORDER.some(c=>+S.counts[c]>0))for(const t of r.items)S.counts[t.code]=t.qty;drawCounts()}S.mode=b.dataset.mode;render();return}
+ if(b.dataset.q!==undefined){S.rate=+b.dataset.q;render();return}
+ if(b.dataset.g!==undefined){const g=S.groups[+b.dataset.g];g.n=Math.max(0,g.n+ +b.dataset.d);drawGroups();render();return}
+ if(b.dataset.del!==undefined){S.groups.splice(+b.dataset.del,1);drawGroups();render();return}
+ if(b.dataset.p){period=+b.dataset.p;document.querySelectorAll('[data-p]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));chart(R);return}
+});
+$('allPick').addEventListener('click',()=>{if(pick.size===ORDER.length)pick.clear();else ORDER.forEach(c=>pick.add(c));drawPick()});
+$('addGroup').addEventListener('click',()=>{
+ const codes=ORDER.filter(c=>pick.has(c));if(!codes.length)return;
+ const name=codes.length<=3?codes.join('·'):codes.slice(0,3).join('·')+' 외 '+(codes.length-3)+'종';
+ S.groups.push({id:'c'+Date.now(),name,codes,n:1,custom:true});
+ if(S.mode!=='people')S.mode='people';
+ pick.clear();drawGroups();render();toast('조합을 추가했습니다. 하루 환자 수를 맞춰 주세요.');
+ $('groups').lastElementChild?.scrollIntoView({behavior:'smooth',block:'center'});
 });
 document.addEventListener('input',e=>{
- const t=e.target;if(t.tagName!=='INPUT')return;
- const v=Math.max(0,+t.value||0);
- if(t.dataset.k){if(t.dataset.k==='dev'||t.dataset.k==='devN')S[t.dataset.k]=v;else S.items[+t.dataset.i][t.dataset.k]=v;if(t.dataset.k==='cart')S.items[+t.dataset.i].norm=v;rows();calc();return}
- if(t.dataset.i!=null){S.items[+t.dataset.i].n=v;calc()}
+ const t=e.target;
+ if(t.id==='price'){S.price=Math.max(0,+t.value||0);render();return}
+ if(t.id==='days'){if(t.value==='')return;S.days=clampInt(t.value,1,31);render();return}
+ if(t.id==='outside'){S.outside=t.value===''?null:Math.max(0,Math.round(+t.value||0));render();return}
+ if(t.dataset.gi!==undefined){S.groups[+t.dataset.gi].n=clampInt(t.value,0,999);const row=t.closest('.gl');row.classList.toggle('on',S.groups[+t.dataset.gi].n>0);t.parentElement.classList.toggle('on',S.groups[+t.dataset.gi].n>0);render();return}
+ if(t.dataset.c){S.counts[t.dataset.c]=clampInt(t.value,0,99999);t.parentElement.classList.toggle('on',S.counts[t.dataset.c]>0);render();return}
 });
-document.addEventListener('focusin',e=>{if(e.target.type==='number')e.target.select()});
-$('reset').addEventListener('click',()=>{const ns=S.items.map(it=>it.n);S=JSON.parse(JSON.stringify(DEF));S.items.forEach((it,i)=>it.n=ns[i]);rows();sets();calc()});
-$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(txt());$('ok').textContent='복사했습니다.'}catch(e){$('ok').textContent='복사가 막혀 있어요. 화면을 캡처해 주세요.'}});
-route();rows();sets();calc();
-}
+document.addEventListener('focusin',e=>{if(e.target.type==='number')setTimeout(()=>e.target.select(),0)});
+$('reset').addEventListener('click',()=>{S=defaults();pick.clear();drawGroups();drawCounts();render();toast('처음 값으로 되돌렸습니다.')});
+let tt=0;function toast(m){clearTimeout(tt);$('toast').textContent=m;$('toast').hidden=false;tt=setTimeout(()=>$('toast').hidden=true,2200)}
+$('copy').addEventListener('click',async()=>{
+ const r=R;
+ const mix=r.people?S.groups.filter(g=>g.n>0).map(g=>`- ${g.name} 하루 ${g.n}명`).join('\n'):r.items.filter(t=>t.qty>0).map(t=>`- ${t.code} 월 ${num(t.qty)}건`).join('\n');
+ const txt=[`[심플렉스 타스 수익시뮬레이션]`,mix||'- 입력한 검사 없음',
+  r.people?`월 진료일 ${S.days}일 · 월 ${num(r.patients)}명 · ${num(r.count)}건`:`월 ${num(r.count)}건`,
+  `장비 ${man(r.device)} 원 · 장비비 회수 ${payText(r.repay)}${isFinite(r.repay)&&r.device>0?' ('+Math.ceil(r.repay)+'개월차부터 순수익)':''} · 원내 수익 기준`,
+  `월 원내 수익 ${won(r.monthly)} · 연 ${won(r.annual)}`,
+  ...(r.compare?[`기존 수탁 월 수익 ${won(S.outside)} → 월 추가 수익 ${sgn(r.flow)}원 · 회수 ${payText(r.repayFlow)}`]:[]),
+  `장비비 차감 후 누적 1년 ${won((r.compare?r.flow:r.monthly)*12-r.device)} · 3년 ${won((r.compare?r.flow:r.monthly)*36-r.device)}`,
+  `※ 2027년 의원급 수가(질가산 ${S.rate}%)·카트리지 공급가 기준 추정치`].join('\n');
+ try{await navigator.clipboard.writeText(txt);toast('복사했습니다. 카톡에 붙여넣으세요.')}catch(e){toast('복사가 막혀 있어요. 화면을 캡처해 주세요.')}
+});
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>R&&chart(R),120)});
+buildPalette();drawGroups();drawCounts();render();
 </script>
 </body>
 </html>
