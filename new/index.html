@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>타스컴 수익시뮬레이션</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120c08);--ink:light-dark(#0b0b10,#f3eeea);--mut:light-dark(#5d6470,#b3a79f);--line:light-dark(#e3e7ec,#33261c);--card:light-dark(#f6f8fa,#1c130d);--g:#F37021;--gd:light-dark(#C4520E,#FFB27D);--mist:light-dark(#FFF2E9,#2a170c);--red:light-dark(#6b7280,#9ca3af)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.n{font-family:"Space Grotesk","Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums}
+.box{max-width:880px;margin:0 auto;padding:0 16px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.minus{color:var(--red)!important}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:20px 0 6px}
+h1{font-size:clamp(26px,6vw,40px);line-height:1.1;margin:0;font-weight:900;letter-spacing:-.02em}
+.offer{margin:6px 0 0;font-size:14px;color:var(--mut)}
+.offer b{color:var(--ink)}
+.ask{font-size:17px;font-weight:700;margin:18px 0 4px}
+.sub0{margin:6px 0 0;font-size:14px;color:var(--mut)}
+.offerbox{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--mist);border:1px solid var(--g);font-size:14px}
+.offerbox s{color:var(--mut);margin:0 2px}.offerbox span{color:var(--mut);font-size:13px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row .nm{font-weight:700}
+.row .sub{font-size:13px;color:var(--mut)}
+.row .sub b{color:var(--gd)}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.step button{width:44px;height:48px;border:0;background:transparent;font-size:22px;cursor:pointer}
+.step input{width:72px;height:48px;border:0;background:transparent;text-align:center;font-size:20px;font-weight:700}
+.step input::-webkit-inner-spin-button{display:none}
+</style>
+<header class="box">
+  <h1>타스컴 수익시뮬레이션</h1>
+  <p class="sub0">SimplexTAS 101 · 원내 혈액검사(POCT) 도입 수익과 장비비 회수 기간</p>
+  <div class="offerbox"><b>사전예약 12월 31일까지</b> · 장비 <b class="n">330만 원</b> <s class="n">440만 원</s> · 2027년 당화혈색소 카트리지 <b class="n">2,200원</b><br><span>2027년 의원급 수가에서 카트리지 공급가를 뺀 원내 수익으로 장비비 회수 기간을 계산합니다.</span></div>
+</header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);margin-top:14px;border-bottom:1px solid var(--line)}
+.tabs .box{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.tabs a{display:flex;align-items:center;justify-content:center;min-height:50px;text-decoration:none;color:var(--mut);font-weight:700;font-size:16px;border-bottom:3px solid transparent}
+.tabs a[aria-selected=true]{color:var(--ink);border-color:var(--g)}
+.hero{background:var(--g);color:#fff}
+.hero.neg{background:#5d6470}
+.hero .in{max-width:880px;margin:0 auto;padding:18px 16px 20px}
+.hero .k{font-size:15px;opacity:.95}
+.hero .big{font-size:clamp(44px,12vw,76px);font-weight:700;line-height:1.05}
+.hero .big small{font-size:.4em;margin-left:4px}
+.hero .s{font-size:14px;opacity:.95;margin-top:4px}
+.res{max-width:880px;margin:0 auto;padding:16px 16px 0}
+.vs2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.vs2>div{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card)}
+.vs2>div.on{border:2px solid var(--g);background:var(--mist)}
+.vs2 .t{font-size:14px;color:var(--mut)}
+.vs2 .v{font-size:clamp(24px,6vw,32px);font-weight:700}
+.vs2 .on .v{color:var(--gd)}
+.note{font-size:14px;color:var(--mut);margin:10px 0 0}
+.ct{width:100%;border-collapse:collapse;font-size:15px}
+.ct th,.ct td{padding:11px 6px;border-bottom:1px solid var(--line);text-align:right}
+.ct th:first-child,.ct td:first-child{text-align:left;color:var(--mut);font-weight:500}
+.ct thead th{font-size:14px;color:var(--mut)}
+.ct thead th.on{color:var(--gd)}
+.ct td.on{font-weight:700}
+.ct tr.last td{font-size:18px;font-weight:700}
+.ct tr.last td.on{color:var(--gd)}
+#calcbox .r{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+#calcbox .r span{color:var(--mut)}
+#calcbox .r.t{font-weight:700;color:var(--gd);font-size:18px;border-bottom:0}
+#calcbox .r.t span{color:var(--gd)}
+</style>
+<nav class="tabs" aria-label="시트">
+  <div class="box" role="tablist">
+    <a href="#pocket" id="t1" role="tab">① 원내 수익</a>
+    <a href="#presale" id="t2" role="tab">② 사전예약 vs 정가</a>
+  </div>
+</nav>
+
+<section id="p1" role="tabpanel" aria-labelledby="t1">
+  <div class="hero" id="hero" aria-live="polite"><div class="in">
+    <div class="k">원내 검사로 한 달에 남는 돈</div>
+    <div class="big n"><span id="mon"></span><small>원</small></div>
+    <div class="s n" id="s1"></div>
+    <div class="stats"><div><span>장비비 회수 (사전예약)</span><b class="n" id="pb1"></b></div><div><span>순수익 시작</span><b class="n" id="pb2"></b></div></div>
+  </div></div>
+  <div class="res">
+    <h3 class="h3">한 달 수익 계산</h3>
+    <div id="calcbox"></div>
+    <p class="note">원내 검사는 수가 100%를 청구하고 카트리지값만 빠집니다. 장비비 회수 기간은 장비값을 월 원내 수익으로 나눈 값입니다.</p>
+  </div>
+</section>
+
+<section id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+  <div class="hero" id="hero2" aria-live="polite"><div class="in">
+    <div class="k">사전예약으로 사면 3년 동안 더 남는 돈</div>
+    <div class="big n" id="d3"></div>
+    <div class="s n" id="s2"></div>
+    <div class="stats"><div><span>장비비 회수 단축</span><b class="n" id="st1"></b></div><div><span>장비값 차이</span><b class="n" id="st2"></b></div></div>
+  </div></div>
+  <div class="res">
+    <table class="ct">
+      <thead><tr><th></th><th class="on">사전예약</th><th>1월 이후 정가</th></tr></thead>
+      <tbody id="ctb"></tbody>
+    </table>
+    <h3 class="h3">3년 누적 원내 수익 비교 (장비비 뺀 금액)</h3>
+    <div class="bars" id="bars2"></div>
+    <h3 class="h3">사전예약으로 더 남는 돈 내역</h3>
+    <div id="brk"></div>
+    <div class="tip"><b>카트리지 가격 기준</b> 대웅제약 디지털헬스4팀 원내검사 수익 시뮬레이션의 2027년 공급가입니다. 당화혈색소 카트리지는 사전예약과 상관없이 2,200원이고, 사전예약 혜택은 장비값 110만 원 할인입니다.</div>
+  </div>
+</section>
+
+<style>
+.inp{max-width:880px;margin:22px auto 0;padding:0 16px}
+.inp h2{font-size:20px;margin:0}
+.pre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 4px}
+.pre button{min-height:60px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;font-size:13px;font-weight:700;line-height:1.3;padding:6px}
+.pre button small{font-weight:400;color:var(--mut)}
+.h3{font-size:16px;margin:20px 0 8px}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:6px}
+.why div{border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px;background:var(--card)}
+.why b{display:block;font-size:15px}.why span{color:var(--mut)}
+.bars{margin-bottom:14px}
+.bar{margin:8px 0}.bar .l{display:flex;justify-content:space-between;font-size:14px}
+.bar .tr{height:22px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:3px}
+.bar .fl{height:100%;background:var(--mut);border-radius:6px}.bar.on .fl{background:var(--g)}.bar.on .l b{color:var(--gd)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.stats div{background:rgba(255,255,255,.16);border-radius:10px;padding:8px}
+.stats span{display:block;font-size:12px;opacity:.9}.stats b{font-size:17px}
+#brk .r{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+#brk .r.t{font-weight:700;color:var(--gd);font-size:17px}
+.tip{margin-top:14px;padding:12px 14px;border-radius:12px;border:1px dashed var(--mut);font-size:14px}
+.tip b{display:block;margin-bottom:2px}
+.tail{max-width:880px;margin:0 auto;padding:18px 16px 0}
+.copy{width:100%;min-height:50px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer;font-size:16px}
+.ok{font-size:13px;color:var(--gd);min-height:20px;margin-top:6px;text-align:center}
+details{margin-top:8px;border-top:1px solid var(--line)}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-size:15px;color:var(--mut)}
+.tag{white-space:nowrap;display:inline-block;font-size:11px;font-weight:700;color:var(--red);border:1px solid currentColor;border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;padding:6px 0 10px}
+.grid fieldset{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0}
+.grid legend{font-weight:700;font-size:14px;padding:0 4px}
+.grid label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;margin:6px 0}
+.grid input{width:110px;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);text-align:right}
+.reset{min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--card);border-radius:10px;cursor:pointer;margin-bottom:8px}
+footer{max-width:880px;margin:0 auto;padding:14px 16px 28px;font-size:12px;color:var(--mut)}
+</style>
+<section class="inp">
+  <h2>월 검사 건수 입력</h2>
+  <p class="ask">한 달 예상 검사 건수를 넣어 주세요</p>
+  <div id="main"></div>
+</section>
+<div class="tail">
+  <button class="copy" id="copy" type="button">결과 복사 (카톡 붙여넣기용)</button>
+  <div class="ok" id="ok"></div>
+  <details id="moreBox">
+    <summary>그 외 10개 항목</summary>
+    <div id="rest"></div>
+  </details>
+  <details>
+    <summary>계산 기준 바꾸기</summary>
+    <div class="grid" id="set"></div>
+    <button class="reset" id="reset" type="button">기본값으로 되돌리기</button>
+  </details>
+</div>
+<footer>2027년 의원급 수가(질가산 전)와 대웅제약 원내검사 수익 시뮬레이션의 2027년 카트리지 공급가(협의안) 기준 추정치입니다. 매월 같은 검사량을 가정하며, 인건비·운영비·부가세는 넣지 않았고 수익을 보장하지 않습니다.</footer>
+
+<script>
+{
+const T=(id,nm,fee,cart)=>({id,nm,fee,cart,n:0});
+const DEF={dev:3300000,devN:4400000,items:[
+ T('a1c','당화혈색소(HbA1c)',8630,2200),
+ T('hdl','HDL 콜레스테롤',5170,2510),
+ T('tg','중성지방(TG)',3050,2200),
+ T('tc','총콜레스테롤(TC)',1270,1270),
+ T('crp','CRP(염증 수치)',5040,2930),
+ T('ast','AST(GOT)',1600,1250),
+ T('alt','ALT(GPT)',1560,1220),
+ T('ggt','GGT(감마지티피)',2900,2270),
+ T('cre','크레아티닌(CRE)',1580,1240),
+ T('bun','BUN(혈액요소질소)',1440,1130),
+ T('glu','혈당(GLU)',1570,1230),
+ T('hb','혈색소(Hb)',980,770),
+ T('ua','요산(UA)',2040,1600),
+ T('amy','아밀라아제(AMY)',2270,1780),
+ T('ck','CK(크레아틴키나아제)',2010,1570)]};
+DEF.items.slice(0,4).forEach(it=>it.n=10);
+const MAIN=5,KEY='tas-calc-co1';
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.items||S.items.length!==DEF.items.length)S=JSON.parse(JSON.stringify(DEF));
+const $=id=>document.getElementById(id);
+const won=v=>Math.round(v).toLocaleString('ko-KR');
+const sgn=v=>(v>=0?'+':'')+won(v);
+const man=v=>{const m=v/10000;return (Math.abs(m)>=100?Math.round(m).toLocaleString('ko-KR'):m.toFixed(1))+'만 원'};
+const gP=it=>it.fee-it.cart;
+const sum=f=>S.items.reduce((s,it)=>s+f(it)*it.n,0);
+const pb=(d,m)=>m>0?'약 '+(d/m).toFixed(1)+'개월':'회수 안 됨';
+const pbn=(d,m)=>m>0?Math.ceil(d/m)+'개월차부터':'-';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+function route(){
+ const two=location.hash==='#presale';
+ $('p1').hidden=two;$('p2').hidden=!two;
+ $('t1').setAttribute('aria-selected',!two);$('t2').setAttribute('aria-selected',two);
+}
+window.addEventListener('hashchange',route);
+
+const row=(it,i)=>{const g=gP(it);return `<div class="row"><div><div class="nm">${it.nm}</div><div class="sub">1건당 <b class="n ${g<0?'minus':''}">${sgn(g)}원</b></div></div>
+ <div class="step"><button type="button" data-d="-10" data-i="${i}" aria-label="${it.nm} 10건 빼기">−</button><input id="in-${it.id}" class="n" type="number" inputmode="numeric" min="0" value="${it.n}" data-i="${i}" aria-label="${it.nm} 월 건수"><button type="button" data-d="10" data-i="${i}" aria-label="${it.nm} 10건 더하기">+</button></div></div>`};
+function rows(){
+ $('main').innerHTML=S.items.slice(0,MAIN).map((it,i)=>row(it,i)).join('');
+ $('rest').innerHTML=S.items.slice(MAIN).map((it,i)=>row(it,i+MAIN)).join('');
+ if(S.items.slice(MAIN).some(it=>it.n>0))$('moreBox').open=true;
+}
+function sets(){
+ const f=(k,l,v,i)=>`<label>${l}<input class="n" type="number" inputmode="numeric" value="${v}" data-k="${k}" ${i!=null?`data-i="${i}"`:''}></label>`;
+ $('set').innerHTML=`<fieldset><legend>장비</legend>${f('dev','사전예약가(원)',S.dev)}${f('devN','정가(원)',S.devN)}</fieldset>`+S.items.map((it,i)=>`<fieldset><legend>${it.nm}</legend>${f('fee','2027 수가(원)',it.fee,i)}${f('cart','카트리지(원)',it.cart,i)}</fieldset>`).join('');
+}
+function calc(){
+ const m=sum(gP);
+ $('mon').textContent=sgn(m);
+ $('s1').textContent=`1년 ${man(m*12)} · 장비비 차감 전`;
+ $('pb1').textContent=pb(S.dev,m);
+ $('pb2').textContent=pbn(S.dev,m);
+ $('hero').classList.toggle('neg',m<=0);
+ const G=sum(it=>it.fee), C=sum(it=>it.cart);
+ $('calcbox').innerHTML=`<div class="r"><span>월 수가 합계</span><b class="n">${won(G)}원</b></div><div class="r"><span>− 카트리지 비용</span><b class="n">${won(C)}원</b></div><div class="r t"><span>= 월 원내 수익</span><b class="n">${sgn(m)}원</b></div>`;
+ const p3=m*36-S.dev, n3=m*36-S.devN, d3=p3-n3;
+ $('d3').textContent=man(d3);
+ $('s2').textContent=`정가 440만 원 대신 330만 원 · 장비값 ${man(S.devN-S.dev)} 절약`;
+ $('hero2').classList.toggle('neg',d3<=0);
+ const bar=(l,v,mxv,on)=>`<div class="bar ${on?'on':''}"><div class="l"><span>${l}</span><b class="n">${man(v)}</b></div><div class="tr"><div class="fl" style="width:${Math.max(0,v)/mxv*100}%"></div></div></div>`;
+ const mx2=Math.max(p3,n3,1);
+ $('bars2').innerHTML=bar('1월 이후 정가 구매',n3,mx2,0)+bar('사전예약 구매',p3,mx2,1);
+ const sh=m>0?((S.devN-S.dev)/m).toFixed(1)+'개월':'-';
+ $('st1').textContent=sh;$('st2').textContent=man(S.devN-S.dev);
+ $('brk').innerHTML=`<div class="r"><span>장비값 할인 (440만 → 330만)</span><b class="n">${man(S.devN-S.dev)}</b></div><div class="r t"><span>합계</span><b class="n">${man(d3)}</b></div>`;
+ const r=(l,x,y,c)=>`<tr class="${c||''}"><td>${l}</td><td class="on n">${x}</td><td class="n">${y}</td></tr>`;
+ $('ctb').innerHTML=r('장비값',man(S.dev),man(S.devN))+r('한 달 원내 수익',sgn(m)+'원',sgn(m)+'원')+r('장비비 회수',pb(S.dev,m),pb(S.devN,m))+r('순수익 시작',pbn(S.dev,m),pbn(S.devN,m))+r('3년 누적(장비비 뺀)',man(p3),man(n3),'last');
+ save();
+}
+function txt(){
+ const m=sum(gP);
+ const L=S.items.filter(it=>it.n>0).map(it=>`- ${it.nm} ${it.n}건`).join('\n');
+ return `[타스컴 수익시뮬레이션]\n${L}\n원내 검사로 한 달 ${sgn(m)}원 (1년 ${man(m*12)})\n장비비 회수: 사전예약 ${pb(S.dev,m)}(${pbn(S.dev,m)} 순수익) / 정가 ${pb(S.devN,m)}\n사전예약 시 3년간 약 ${man(S.devN-S.dev)} 더 이득\n※ 2027년 의원급 수가·카트리지 공급가 기준 추정치`;
+}
+
+document.addEventListener('click',e=>{
+ const d=e.target.closest('[data-d]');
+ if(d){const it=S.items[+d.dataset.i];it.n=Math.max(0,(+it.n||0)+ +d.dataset.d);$('in-'+it.id).value=it.n;calc()}
+});
+document.addEventListener('input',e=>{
+ const t=e.target;if(t.tagName!=='INPUT')return;
+ const v=Math.max(0,+t.value||0);
+ if(t.dataset.k){if(t.dataset.k==='dev'||t.dataset.k==='devN')S[t.dataset.k]=v;else S.items[+t.dataset.i][t.dataset.k]=v;rows();calc();return}
+ if(t.dataset.i!=null){S.items[+t.dataset.i].n=v;calc()}
+});
+document.addEventListener('focusin',e=>{if(e.target.type==='number')e.target.select()});
+$('reset').addEventListener('click',()=>{const ns=S.items.map(it=>it.n);S=JSON.parse(JSON.stringify(DEF));S.items.forEach((it,i)=>it.n=ns[i]);rows();sets();calc()});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(txt());$('ok').textContent='복사했습니다.'}catch(e){$('ok').textContent='복사가 막혀 있어요. 화면을 캡처해 주세요.'}});
+route();rows();sets();calc();
+}
+</script>
+</body>
+</html>
